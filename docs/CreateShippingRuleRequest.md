@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Shipping rule name | 
+**internal_name** | **str** | Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this. | [optional] 
 **description** | **str** | Optional description | [optional] 
 **translations** | [**Dict[str, CreateShippingRuleRequestTranslationsValue]**](CreateShippingRuleRequestTranslationsValue.md) | Checkout name and description per language; a blank field falls back to the rule&#39;s own text | [optional] 
 **direction** | **str** | Whether this rule is for outbound or inbound (return) shipments | [optional] [default to 'outbound']
@@ -21,7 +22,8 @@ Name | Type | Description | Notes
 **max_weight** | **float** | Maximum allowed weight in kg | [optional] 
 **min_order_value** | **float** | Minimum required order value in currency units | [optional] 
 **max_order_value** | **float** | Maximum allowed order value in currency units | [optional] 
-**conditions** | [**List[CreateShippingRuleRequestConditionsInner]**](CreateShippingRuleRequestConditionsInner.md) | Rule conditions (weight/price/quantity) | 
+**conditions** | [**List[CreateShippingRuleRequestConditionsInner]**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**availability** | [**List[CreateShippingRuleRequestAvailabilityInner]**](CreateShippingRuleRequestAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | [optional] 
 **generate_proforma_invoice** | **bool** | Generate proforma invoice for shipments | [optional] [default to False]
 **generate_commercial_invoice** | **bool** | Generate commercial invoice for international shipments | [optional] [default to False]
 **generate_packing_list** | **bool** | Generate a packing slip with parcel and item details | [optional] [default to False]

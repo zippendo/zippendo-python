@@ -915,7 +915,7 @@ class RulesApi:
         brand_id: Annotated[Optional[StrictStr], Field(description="Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.")] = None,
         brand_scope: Annotated[Optional[StrictStr], Field(description="How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.")] = None,
         carrier_id: Annotated[Optional[StrictStr], Field(description="Filter by carrier.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search by rule name.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search by rule name or internal name.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -945,7 +945,7 @@ class RulesApi:
         :type brand_scope: str
         :param carrier_id: Filter by carrier.
         :type carrier_id: str
-        :param search: Search by rule name.
+        :param search: Search by rule name or internal name.
         :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1007,7 +1007,7 @@ class RulesApi:
         brand_id: Annotated[Optional[StrictStr], Field(description="Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.")] = None,
         brand_scope: Annotated[Optional[StrictStr], Field(description="How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.")] = None,
         carrier_id: Annotated[Optional[StrictStr], Field(description="Filter by carrier.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search by rule name.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search by rule name or internal name.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1037,7 +1037,7 @@ class RulesApi:
         :type brand_scope: str
         :param carrier_id: Filter by carrier.
         :type carrier_id: str
-        :param search: Search by rule name.
+        :param search: Search by rule name or internal name.
         :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1099,7 +1099,7 @@ class RulesApi:
         brand_id: Annotated[Optional[StrictStr], Field(description="Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.")] = None,
         brand_scope: Annotated[Optional[StrictStr], Field(description="How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.")] = None,
         carrier_id: Annotated[Optional[StrictStr], Field(description="Filter by carrier.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search by rule name.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search by rule name or internal name.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1129,7 +1129,7 @@ class RulesApi:
         :type brand_scope: str
         :param carrier_id: Filter by carrier.
         :type carrier_id: str
-        :param search: Search by rule name.
+        :param search: Search by rule name or internal name.
         :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

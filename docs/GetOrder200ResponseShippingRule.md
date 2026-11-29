@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | Unique shipping rule identifier. | 
 **name** | **str** | Display name of the shipping rule. | 
+**internal_name** | **str** | The rule&#39;s internal name, shown to your team instead of its checkout name. | [optional] 
 **carrier_id** | **str** | Carrier applied by the rule. | 
 **product_id** | **str** | Carrier product applied by the rule. | 
 **services** | **List[str]** | Additional service codes applied by the rule. | 

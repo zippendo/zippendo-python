@@ -136,6 +136,7 @@ class TestCreateShipment201Response(unittest.TestCase):
                 shipping_rule = zippendo.models.create_shipment_201_response_shipping_rule.createShipment_201_response_shippingRule(
                     id = 'rule_3c4d5e6f', 
                     name = 'Domestic standard', 
+                    internal_name = 'GLS DK under 100', 
                     carrier_id = 'car_pn_001', 
                     product_id = 'prod_mypack_home', 
                     services = ["A7"], 

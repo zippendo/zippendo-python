@@ -31,13 +31,13 @@ class CreateShipment201ResponsePartiesInner(BaseModel):
     CreateShipment201ResponsePartiesInner
     """ # noqa: E501
     type: StrictStr = Field(description="Role of the party in the shipment.", json_schema_extra={"examples": ["receiver"]})
-    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Full name or company name of the party.", json_schema_extra={"examples": ["Anna Jensen"]})
+    name: StrictStr = Field(description="Full name or company name of the party.", json_schema_extra={"examples": ["Anna Jensen"]})
     attention: Optional[StrictStr] = Field(default=None, description="Attention contact at the party.", json_schema_extra={"examples": ["Reception"]})
-    address1: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Primary street address line.", json_schema_extra={"examples": ["Vesterbrogade 12"]})
+    address1: StrictStr = Field(description="Primary street address line.", json_schema_extra={"examples": ["Vesterbrogade 12"]})
     address2: Optional[StrictStr] = Field(default=None, description="Secondary address line.", json_schema_extra={"examples": ["2. sal"]})
-    postal_code: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Postal code of the party address.", alias="postalCode", json_schema_extra={"examples": ["1620"]})
-    city: Annotated[str, Field(min_length=1, strict=True)] = Field(description="City of the party address.", json_schema_extra={"examples": ["København V"]})
-    country_code: Annotated[str, Field(min_length=2, strict=True, max_length=2)] = Field(description="ISO 3166-1 alpha-2 country code.", alias="countryCode", json_schema_extra={"examples": ["DK"]})
+    postal_code: StrictStr = Field(description="Postal code of the party address.", alias="postalCode", json_schema_extra={"examples": ["1620"]})
+    city: StrictStr = Field(description="City of the party address.", json_schema_extra={"examples": ["København V"]})
+    country_code: StrictStr = Field(description="ISO 3166-1 alpha-2 country code.", alias="countryCode", json_schema_extra={"examples": ["DK"]})
     email: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Email address of the party.", json_schema_extra={"examples": ["anna@example.dk"]})
     phone: Optional[StrictStr] = Field(default=None, description="Phone number of the party in E.164 format.", json_schema_extra={"examples": ["+4520123456"]})
     attributes: List[CreateShipment201ResponsePartiesInnerAttributesInner] = Field(description="Additional carrier-specific attributes for the party.")

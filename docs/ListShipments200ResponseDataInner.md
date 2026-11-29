@@ -10,8 +10,12 @@ Name | Type | Description | Notes
 **type** | **str** | Direction of the shipment relative to the organization. | 
 **carrier_settings** | [**ListShipments200ResponseDataInnerCarrierSettings**](ListShipments200ResponseDataInnerCarrierSettings.md) |  | 
 **status** | **str** | Lifecycle status of the shipment. | 
+**tracking_status** | **str** | The latest tracking status the carrier reported. Left out until the carrier reports one. | [optional] 
 **brand_id** | **str** | Brand this record belongs to, or null when it is organization-wide | 
 **address** | [**ListShipments200ResponseDataInnerAddress**](ListShipments200ResponseDataInnerAddress.md) |  | [optional] 
+**origin** | [**ListShipments200ResponseDataInnerOrigin**](ListShipments200ResponseDataInnerOrigin.md) |  | 
+**destination** | [**ListShipments200ResponseDataInnerDestination**](ListShipments200ResponseDataInnerDestination.md) |  | 
+**shipping_rule** | [**ListShipments200ResponseDataInnerShippingRule**](ListShipments200ResponseDataInnerShippingRule.md) |  | 
 **created_at** | **str** | Timestamp when the shipment was created. | 
 **updated_at** | **str** | Timestamp when the shipment was last updated. | 
 

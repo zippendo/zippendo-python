@@ -30,6 +30,7 @@ class CreateShipment201ResponseShippingRule(BaseModel):
     """ # noqa: E501
     id: StrictStr = Field(description="Unique shipping rule identifier.", json_schema_extra={"examples": ["rule_3c4d5e6f"]})
     name: StrictStr = Field(description="Display name of the shipping rule.", json_schema_extra={"examples": ["Domestic standard"]})
+    internal_name: Optional[StrictStr] = Field(default=None, description="The rule's internal name, shown to your team instead of its checkout name.", alias="internalName", json_schema_extra={"examples": ["GLS DK under 100"]})
     carrier_id: StrictStr = Field(description="Carrier applied by the rule.", alias="carrierId", json_schema_extra={"examples": ["car_pn_001"]})
     product_id: StrictStr = Field(description="Carrier product applied by the rule.", alias="productId", json_schema_extra={"examples": ["prod_mypack_home"]})
     services: List[StrictStr] = Field(description="Additional service codes applied by the rule.", json_schema_extra={"examples": [["A7"]]})
@@ -40,7 +41,7 @@ class CreateShipment201ResponseShippingRule(BaseModel):
     auto_print_documents: Optional[StrictBool] = Field(default=None, description="Whether documents are printed automatically on send.", alias="autoPrintDocuments", json_schema_extra={"examples": [False]})
     label_printer_id: Optional[StrictStr] = Field(default=None, description="Printer used for labels.", alias="labelPrinterId", json_schema_extra={"examples": ["prn_label_01"]})
     document_printer_id: Optional[StrictStr] = Field(default=None, description="Printer used for documents.", alias="documentPrinterId", json_schema_extra={"examples": ["prn_doc_01"]})
-    __properties: ClassVar[List[str]] = ["id", "name", "carrierId", "productId", "services", "addressId", "returnShippingRuleId", "autoCreateReturnShipment", "autoPrintLabels", "autoPrintDocuments", "labelPrinterId", "documentPrinterId"]
+    __properties: ClassVar[List[str]] = ["id", "name", "internalName", "carrierId", "productId", "services", "addressId", "returnShippingRuleId", "autoCreateReturnShipment", "autoPrintLabels", "autoPrintDocuments", "labelPrinterId", "documentPrinterId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +82,11 @@ class CreateShipment201ResponseShippingRule(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if internal_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.internal_name is None and "internal_name" in self.model_fields_set:
+            _dict['internalName'] = None
+
         # set to None if return_shipping_rule_id (nullable) is None
         # and model_fields_set contains the field
         if self.return_shipping_rule_id is None and "return_shipping_rule_id" in self.model_fields_set:
@@ -110,6 +116,7 @@ class CreateShipment201ResponseShippingRule(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
+            "internalName": obj.get("internalName"),
             "carrierId": obj.get("carrierId"),
             "productId": obj.get("productId"),
             "services": obj.get("services"),

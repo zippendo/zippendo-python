@@ -38,6 +38,7 @@ class TestCreateShipment201ResponseShippingRule(unittest.TestCase):
             return CreateShipment201ResponseShippingRule(
                 id = 'rule_3c4d5e6f',
                 name = 'Domestic standard',
+                internal_name = 'GLS DK under 100',
                 carrier_id = 'car_pn_001',
                 product_id = 'prod_mypack_home',
                 services = ["A7"],

@@ -40,8 +40,9 @@ class TestListShippingRules200Response(unittest.TestCase):
                     zippendo.models.list_shipping_rules_200_response_data_inner.listShippingRules_200_response_data_inner(
                         id = 'rule_01HZX9K2QF', 
                         name = 'Standard DK', 
+                        internal_name = 'GLS DK under 100', 
                         description = 'Standard levering i Danmark', 
-                        translations = {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"}}, 
+                        translations = {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"},"es":{"name":"Entrega a domicilio"}}, 
                         direction = 'outbound', 
                         carrier_id = 'carr_01HZX9K2QF', 
                         product_id = 'PNL13', 
@@ -56,6 +57,7 @@ class TestListShippingRules200Response(unittest.TestCase):
                         min_order_value = 0, 
                         max_order_value = 5000, 
                         conditions = [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}], 
+                        availability = [{"type":"products","match":"containsNone","skus":["SOFA-*"]}], 
                         generate_proforma_invoice = False, 
                         generate_commercial_invoice = False, 
                         generate_packing_list = False, 
@@ -106,7 +108,8 @@ class TestListShippingRules200Response(unittest.TestCase):
                             name = 'Zebra ZD420 Lager', ), 
                         return_shipping_rule = zippendo.models.list_shipping_rules_200_response_data_inner_return_shipping_rule.listShippingRules_200_response_data_inner_returnShippingRule(
                             id = 'rule_01HZX9K2QF', 
-                            name = 'Retur DK', ), )
+                            name = 'Retur DK', 
+                            internal_name = 'GLS retur DK', ), )
                     ],
                 total = 137,
                 page = 1,
@@ -119,8 +122,9 @@ class TestListShippingRules200Response(unittest.TestCase):
                     zippendo.models.list_shipping_rules_200_response_data_inner.listShippingRules_200_response_data_inner(
                         id = 'rule_01HZX9K2QF', 
                         name = 'Standard DK', 
+                        internal_name = 'GLS DK under 100', 
                         description = 'Standard levering i Danmark', 
-                        translations = {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"}}, 
+                        translations = {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"},"es":{"name":"Entrega a domicilio"}}, 
                         direction = 'outbound', 
                         carrier_id = 'carr_01HZX9K2QF', 
                         product_id = 'PNL13', 
@@ -135,6 +139,7 @@ class TestListShippingRules200Response(unittest.TestCase):
                         min_order_value = 0, 
                         max_order_value = 5000, 
                         conditions = [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}], 
+                        availability = [{"type":"products","match":"containsNone","skus":["SOFA-*"]}], 
                         generate_proforma_invoice = False, 
                         generate_commercial_invoice = False, 
                         generate_packing_list = False, 
@@ -185,7 +190,8 @@ class TestListShippingRules200Response(unittest.TestCase):
                             name = 'Zebra ZD420 Lager', ), 
                         return_shipping_rule = zippendo.models.list_shipping_rules_200_response_data_inner_return_shipping_rule.listShippingRules_200_response_data_inner_returnShippingRule(
                             id = 'rule_01HZX9K2QF', 
-                            name = 'Retur DK', ), )
+                            name = 'Retur DK', 
+                            internal_name = 'GLS retur DK', ), )
                     ],
                 total = 137,
                 page = 1,

@@ -37,8 +37,9 @@ class TestCreateShippingRuleRequest(unittest.TestCase):
         if include_optional:
             return CreateShippingRuleRequest(
                 name = 'Standard DK',
+                internal_name = 'GLS DK under 100',
                 description = 'Standard levering i Danmark',
-                translations = {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"}},
+                translations = {"da":{"name":"Levering til døren","description":"Leveres inden for 1-2 hverdage"},"de":{"name":"Lieferung bis zur Haustür"},"es":{"name":"Entrega a domicilio"}},
                 direction = 'outbound',
                 carrier_id = 'carr_01HZX9K2QF',
                 product_id = 'PNL13',
@@ -53,6 +54,7 @@ class TestCreateShippingRuleRequest(unittest.TestCase):
                 min_order_value = 0,
                 max_order_value = 5000,
                 conditions = [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}],
+                availability = [{"type":"products","match":"containsNone","skus":["SOFA-*"]}],
                 generate_proforma_invoice = False,
                 generate_commercial_invoice = False,
                 generate_packing_list = False,

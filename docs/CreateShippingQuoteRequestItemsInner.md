@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **price** | **float** | Price in cents | 
 **product_id** | **str** | Product ID | [optional] 
 **variant_id** | **str** | Variant ID | [optional] 
+**length_cm** | **float** | Per-unit length in centimetres. 0 means unknown. | [optional] 
+**width_cm** | **float** | Per-unit width in centimetres. 0 means unknown. | [optional] 
+**height_cm** | **float** | Per-unit height in centimetres. 0 means unknown. | [optional] 
 
 ## Example
 

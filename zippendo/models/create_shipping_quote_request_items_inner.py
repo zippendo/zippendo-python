@@ -36,7 +36,10 @@ class CreateShippingQuoteRequestItemsInner(BaseModel):
     price: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Price in cents", json_schema_extra={"examples": [29900]})
     product_id: Optional[StrictStr] = Field(default=None, description="Product ID", alias="productId", json_schema_extra={"examples": ["prod_01HZX9K2QF"]})
     variant_id: Optional[StrictStr] = Field(default=None, description="Variant ID", alias="variantId", json_schema_extra={"examples": ["var_01HZX9K2QF"]})
-    __properties: ClassVar[List[str]] = ["name", "sku", "quantity", "grams", "price", "productId", "variantId"]
+    length_cm: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Per-unit length in centimetres. 0 means unknown.", alias="lengthCm", json_schema_extra={"examples": [40]})
+    width_cm: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Per-unit width in centimetres. 0 means unknown.", alias="widthCm", json_schema_extra={"examples": [30]})
+    height_cm: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Per-unit height in centimetres. 0 means unknown.", alias="heightCm", json_schema_extra={"examples": [10]})
+    __properties: ClassVar[List[str]] = ["name", "sku", "quantity", "grams", "price", "productId", "variantId", "lengthCm", "widthCm", "heightCm"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,7 +113,10 @@ class CreateShippingQuoteRequestItemsInner(BaseModel):
             "grams": obj.get("grams"),
             "price": obj.get("price"),
             "productId": obj.get("productId"),
-            "variantId": obj.get("variantId")
+            "variantId": obj.get("variantId"),
+            "lengthCm": obj.get("lengthCm"),
+            "widthCm": obj.get("widthCm"),
+            "heightCm": obj.get("heightCm")
         })
         return _obj
 

@@ -14,7 +14,10 @@ Name | Type | Description | Notes
 **subtotal_amount** | **float** | Order subtotal before shipping and tax. | [optional] 
 **total_amount** | **float** | Order grand total. | [optional] 
 **currency** | **str** | ISO 4217 currency code. | [optional] 
+**destination** | [**ListOrders200ResponseDataInnerDestination**](ListOrders200ResponseDataInnerDestination.md) |  | 
+**shipping_rule** | [**ListOrders200ResponseDataInnerShippingRule**](ListOrders200ResponseDataInnerShippingRule.md) |  | 
 **shipment_count** | **int** | Number of shipments created for the order. | 
+**tracking_status** | **str** | Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status. | [optional] 
 **order_channel** | [**ListOrders200ResponseDataInnerOrderChannel**](ListOrders200ResponseDataInnerOrderChannel.md) |  | 
 **created_at** | **str** | Creation timestamp (ISO 8601). | 
 **updated_at** | **str** | Last update timestamp (ISO 8601). | 

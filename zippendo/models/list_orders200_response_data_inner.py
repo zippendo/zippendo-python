@@ -21,7 +21,9 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from zippendo.models.list_orders200_response_data_inner_destination import ListOrders200ResponseDataInnerDestination
 from zippendo.models.list_orders200_response_data_inner_order_channel import ListOrders200ResponseDataInnerOrderChannel
+from zippendo.models.list_orders200_response_data_inner_shipping_rule import ListOrders200ResponseDataInnerShippingRule
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -39,17 +41,30 @@ class ListOrders200ResponseDataInner(BaseModel):
     subtotal_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Order subtotal before shipping and tax.", alias="subtotalAmount", json_schema_extra={"examples": [998]})
     total_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Order grand total.", alias="totalAmount", json_schema_extra={"examples": [1047]})
     currency: Optional[StrictStr] = Field(default=None, description="ISO 4217 currency code.", json_schema_extra={"examples": ["DKK"]})
+    destination: Optional[ListOrders200ResponseDataInnerDestination]
+    shipping_rule: Optional[ListOrders200ResponseDataInnerShippingRule] = Field(alias="shippingRule")
     shipment_count: Annotated[int, Field(le=9007199254740991, strict=True, ge=0)] = Field(description="Number of shipments created for the order.", alias="shipmentCount", json_schema_extra={"examples": [1]})
+    tracking_status: Optional[StrictStr] = Field(default=None, description="Where the order's parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.", alias="trackingStatus", json_schema_extra={"examples": ["in_transit"]})
     order_channel: ListOrders200ResponseDataInnerOrderChannel = Field(alias="orderChannel")
     created_at: StrictStr = Field(description="Creation timestamp (ISO 8601).", alias="createdAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
     updated_at: StrictStr = Field(description="Last update timestamp (ISO 8601).", alias="updatedAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
-    __properties: ClassVar[List[str]] = ["id", "orderNumber", "customerName", "customerEmail", "status", "brandId", "subtotalAmount", "totalAmount", "currency", "shipmentCount", "orderChannel", "createdAt", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["id", "orderNumber", "customerName", "customerEmail", "status", "brandId", "subtotalAmount", "totalAmount", "currency", "destination", "shippingRule", "shipmentCount", "trackingStatus", "orderChannel", "createdAt", "updatedAt"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['pending', 'processing', 'partially_fulfilled', 'fulfilled', 'error', 'cancelled']):
             raise ValueError("must be one of enum values ('pending', 'processing', 'partially_fulfilled', 'fulfilled', 'error', 'cancelled')")
+        return value
+
+    @field_validator('tracking_status')
+    def tracking_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['created', 'awaiting_pickup', 'picked_up', 'in_transit', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'returned', 'exception']):
+            raise ValueError("must be one of enum values ('created', 'awaiting_pickup', 'picked_up', 'in_transit', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'returned', 'exception')")
         return value
 
     model_config = ConfigDict(
@@ -91,6 +106,12 @@ class ListOrders200ResponseDataInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of destination
+        if self.destination:
+            _dict['destination'] = self.destination.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shipping_rule
+        if self.shipping_rule:
+            _dict['shippingRule'] = self.shipping_rule.to_dict()
         # override the default output from pydantic by calling `to_dict()` of order_channel
         if self.order_channel:
             _dict['orderChannel'] = self.order_channel.to_dict()
@@ -124,6 +145,16 @@ class ListOrders200ResponseDataInner(BaseModel):
         if self.currency is None and "currency" in self.model_fields_set:
             _dict['currency'] = None
 
+        # set to None if destination (nullable) is None
+        # and model_fields_set contains the field
+        if self.destination is None and "destination" in self.model_fields_set:
+            _dict['destination'] = None
+
+        # set to None if shipping_rule (nullable) is None
+        # and model_fields_set contains the field
+        if self.shipping_rule is None and "shipping_rule" in self.model_fields_set:
+            _dict['shippingRule'] = None
+
         return _dict
 
     @classmethod
@@ -145,7 +176,10 @@ class ListOrders200ResponseDataInner(BaseModel):
             "subtotalAmount": obj.get("subtotalAmount"),
             "totalAmount": obj.get("totalAmount"),
             "currency": obj.get("currency"),
+            "destination": ListOrders200ResponseDataInnerDestination.from_dict(obj["destination"]) if obj.get("destination") is not None else None,
+            "shippingRule": ListOrders200ResponseDataInnerShippingRule.from_dict(obj["shippingRule"]) if obj.get("shippingRule") is not None else None,
             "shipmentCount": obj.get("shipmentCount"),
+            "trackingStatus": obj.get("trackingStatus"),
             "orderChannel": ListOrders200ResponseDataInnerOrderChannel.from_dict(obj["orderChannel"]) if obj.get("orderChannel") is not None else None,
             "createdAt": obj.get("createdAt"),
             "updatedAt": obj.get("updatedAt")

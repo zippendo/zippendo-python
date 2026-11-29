@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | Return shipping rule ID | 
 **name** | **str** | Return shipping rule name | 
+**internal_name** | **str** | Return shipping rule&#39;s internal name | 
 
 ## Example
 

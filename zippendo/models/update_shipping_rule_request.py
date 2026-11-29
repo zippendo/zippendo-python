@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from zippendo.models.create_shipping_rule_request_additional_parameters_value import CreateShippingRuleRequestAdditionalParametersValue
+from zippendo.models.create_shipping_rule_request_availability_inner import CreateShippingRuleRequestAvailabilityInner
 from zippendo.models.create_shipping_rule_request_conditions_inner import CreateShippingRuleRequestConditionsInner
 from zippendo.models.create_shipping_rule_request_translations_value import CreateShippingRuleRequestTranslationsValue
 from typing import Optional, Set
@@ -33,8 +34,9 @@ class UpdateShippingRuleRequest(BaseModel):
     UpdateShippingRuleRequest
     """ # noqa: E501
     name: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Shipping rule name", json_schema_extra={"examples": ["Standard DK"]})
+    internal_name: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Your own label for the rule in lists and pickers; blank clears it. Checkout shows `name`, never this.", alias="internalName", json_schema_extra={"examples": ["GLS DK under 100"]})
     description: Optional[StrictStr] = Field(default=None, description="Optional description", json_schema_extra={"examples": ["Standard levering i Danmark"]})
-    translations: Optional[Dict[str, CreateShippingRuleRequestTranslationsValue]] = Field(default=None, description="Checkout name and description per language; a blank field falls back to the rule's own text", json_schema_extra={"examples": [{"da": {"name": "Levering til døren", "description": "Leveres inden for 1-2 hverdage"}, "de": {"name": "Lieferung bis zur Haustür"}}]})
+    translations: Optional[Dict[str, CreateShippingRuleRequestTranslationsValue]] = Field(default=None, description="Checkout name and description per language; a blank field falls back to the rule's own text", json_schema_extra={"examples": [{"da": {"name": "Levering til døren", "description": "Leveres inden for 1-2 hverdage"}, "de": {"name": "Lieferung bis zur Haustür"}, "es": {"name": "Entrega a domicilio"}}]})
     direction: Optional[StrictStr] = Field(default=None, description="Whether this rule is for outbound or inbound (return) shipments", json_schema_extra={"examples": ["outbound"]})
     carrier_id: Optional[StrictStr] = Field(default=None, description="Carrier ID", alias="carrierId", json_schema_extra={"examples": ["carr_01HZX9K2QF"]})
     product_id: Optional[StrictStr] = Field(default=None, description="Product ID from carrier", alias="productId", json_schema_extra={"examples": ["PNL13"]})
@@ -48,7 +50,8 @@ class UpdateShippingRuleRequest(BaseModel):
     max_weight: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Maximum allowed weight in kg", alias="maxWeight", json_schema_extra={"examples": [20]})
     min_order_value: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Minimum required order value in currency units", alias="minOrderValue", json_schema_extra={"examples": [0]})
     max_order_value: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Maximum allowed order value in currency units", alias="maxOrderValue", json_schema_extra={"examples": [5000]})
-    conditions: Optional[List[CreateShippingRuleRequestConditionsInner]] = Field(default=None, description="Rule conditions (weight/price/quantity)", json_schema_extra={"examples": [[{"type": "flatRate", "shippingPrice": 39, "currency": "DKK"}]]})
+    conditions: Optional[List[CreateShippingRuleRequestConditionsInner]] = Field(default=None, description="Price tiers; the cheapest tier the cart meets prices the rate", json_schema_extra={"examples": [[{"type": "flatRate", "shippingPrice": 39, "currency": "DKK"}]]})
+    availability: Optional[Annotated[List[CreateShippingRuleRequestAvailabilityInner], Field(max_length=20)]] = Field(default=None, description="Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.", json_schema_extra={"examples": [[{"type": "products", "match": "containsNone", "skus": ["SOFA-*"]}]]})
     generate_proforma_invoice: Optional[StrictBool] = Field(default=None, description="Generate proforma invoice for shipments", alias="generateProformaInvoice", json_schema_extra={"examples": [False]})
     generate_commercial_invoice: Optional[StrictBool] = Field(default=None, description="Generate commercial invoice for international shipments", alias="generateCommercialInvoice", json_schema_extra={"examples": [False]})
     generate_packing_list: Optional[StrictBool] = Field(default=None, description="Generate a packing slip with parcel and item details", alias="generatePackingList", json_schema_extra={"examples": [False]})
@@ -60,7 +63,7 @@ class UpdateShippingRuleRequest(BaseModel):
     return_shipping_rule_id: Optional[StrictStr] = Field(default=None, description="ID of the return shipping rule", alias="returnShippingRuleId")
     auto_create_return_shipment: Optional[StrictBool] = Field(default=None, description="Automatically create and send a return shipment on dispatch", alias="autoCreateReturnShipment", json_schema_extra={"examples": [False]})
     brand_id: Optional[Annotated[str, Field(min_length=1, strict=True)]] = Field(default=None, description="Brand this record is assigned to; null (or omitted outside a brand session) keeps it organization-wide", alias="brandId", json_schema_extra={"examples": ["brnd_8f3kd92ld0"]})
-    __properties: ClassVar[List[str]] = ["name", "description", "translations", "direction", "carrierId", "productId", "services", "additionalParameters", "addressId", "receivingCountries", "emailNotification", "phoneNotification", "minWeight", "maxWeight", "minOrderValue", "maxOrderValue", "conditions", "generateProformaInvoice", "generateCommercialInvoice", "generatePackingList", "autoPrintLabels", "autoPrintDocuments", "autoPrintTrigger", "labelPrinterId", "documentPrinterId", "returnShippingRuleId", "autoCreateReturnShipment", "brandId"]
+    __properties: ClassVar[List[str]] = ["name", "internalName", "description", "translations", "direction", "carrierId", "productId", "services", "additionalParameters", "addressId", "receivingCountries", "emailNotification", "phoneNotification", "minWeight", "maxWeight", "minOrderValue", "maxOrderValue", "conditions", "availability", "generateProformaInvoice", "generateCommercialInvoice", "generatePackingList", "autoPrintLabels", "autoPrintDocuments", "autoPrintTrigger", "labelPrinterId", "documentPrinterId", "returnShippingRuleId", "autoCreateReturnShipment", "brandId"]
 
     @field_validator('direction')
     def direction_validate_enum(cls, value):
@@ -142,6 +145,18 @@ class UpdateShippingRuleRequest(BaseModel):
                 if _item_conditions:
                     _items.append(_item_conditions.to_dict())
             _dict['conditions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in availability (list)
+        _items = []
+        if self.availability:
+            for _item_availability in self.availability:
+                if _item_availability:
+                    _items.append(_item_availability.to_dict())
+            _dict['availability'] = _items
+        # set to None if internal_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.internal_name is None and "internal_name" in self.model_fields_set:
+            _dict['internalName'] = None
+
         # set to None if min_weight (nullable) is None
         # and model_fields_set contains the field
         if self.min_weight is None and "min_weight" in self.model_fields_set:
@@ -195,6 +210,7 @@ class UpdateShippingRuleRequest(BaseModel):
 
         _obj = cls.model_validate({
             "name": obj.get("name"),
+            "internalName": obj.get("internalName"),
             "description": obj.get("description"),
             "translations": dict(
                 (_k, CreateShippingRuleRequestTranslationsValue.from_dict(_v))
@@ -221,6 +237,7 @@ class UpdateShippingRuleRequest(BaseModel):
             "minOrderValue": obj.get("minOrderValue"),
             "maxOrderValue": obj.get("maxOrderValue"),
             "conditions": [CreateShippingRuleRequestConditionsInner.from_dict(_item) for _item in obj["conditions"]] if obj.get("conditions") is not None else None,
+            "availability": [CreateShippingRuleRequestAvailabilityInner.from_dict(_item) for _item in obj["availability"]] if obj.get("availability") is not None else None,
             "generateProformaInvoice": obj.get("generateProformaInvoice"),
             "generateCommercialInvoice": obj.get("generateCommercialInvoice"),
             "generatePackingList": obj.get("generatePackingList"),

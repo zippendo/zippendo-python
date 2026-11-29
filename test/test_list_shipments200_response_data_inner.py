@@ -45,6 +45,7 @@ class TestListShipments200ResponseDataInner(unittest.TestCase):
                     services = ["A7"], 
                     additional_parameters = {"notificationEmail":"anna@example.dk"}, ),
                 status = 'pending',
+                tracking_status = 'in_transit',
                 brand_id = 'brnd_8f3kd92ld0',
                 address = zippendo.models.list_shipments_200_response_data_inner_address.listShipments_200_response_data_inner_address(
                     id = 'addr_01HZX9K2QF', 
@@ -65,6 +66,16 @@ class TestListShipments200ResponseDataInner(unittest.TestCase):
                     brand_id = 'brnd_8f3kd92ld0', 
                     created_at = '2026-06-22T09:00:00.000Z', 
                     updated_at = '2026-06-22T09:00:00.000Z', ),
+                origin = zippendo.models.list_shipments_200_response_data_inner_origin.listShipments_200_response_data_inner_origin(
+                    city = 'København', 
+                    country_code = 'DK', ),
+                destination = zippendo.models.list_shipments_200_response_data_inner_destination.listShipments_200_response_data_inner_destination(
+                    city = 'København', 
+                    country_code = 'DK', ),
+                shipping_rule = zippendo.models.list_shipments_200_response_data_inner_shipping_rule.listShipments_200_response_data_inner_shippingRule(
+                    id = 'rule_3c4d5e6f', 
+                    name = 'Domestic standard', 
+                    internal_name = 'GLS DK under 100', ),
                 created_at = '2026-06-22T14:30:00.000Z',
                 updated_at = '2026-06-22T14:30:00.000Z'
             )
@@ -80,6 +91,16 @@ class TestListShipments200ResponseDataInner(unittest.TestCase):
                     additional_parameters = {"notificationEmail":"anna@example.dk"}, ),
                 status = 'pending',
                 brand_id = 'brnd_8f3kd92ld0',
+                origin = zippendo.models.list_shipments_200_response_data_inner_origin.listShipments_200_response_data_inner_origin(
+                    city = 'København', 
+                    country_code = 'DK', ),
+                destination = zippendo.models.list_shipments_200_response_data_inner_destination.listShipments_200_response_data_inner_destination(
+                    city = 'København', 
+                    country_code = 'DK', ),
+                shipping_rule = zippendo.models.list_shipments_200_response_data_inner_shipping_rule.listShipments_200_response_data_inner_shippingRule(
+                    id = 'rule_3c4d5e6f', 
+                    name = 'Domestic standard', 
+                    internal_name = 'GLS DK under 100', ),
                 created_at = '2026-06-22T14:30:00.000Z',
                 updated_at = '2026-06-22T14:30:00.000Z',
         )

@@ -42,7 +42,10 @@ class TestCreateShippingQuoteRequestItemsInner(unittest.TestCase):
                 grams = 500,
                 price = 29900,
                 product_id = 'prod_01HZX9K2QF',
-                variant_id = 'var_01HZX9K2QF'
+                variant_id = 'var_01HZX9K2QF',
+                length_cm = 40,
+                width_cm = 30,
+                height_cm = 10
             )
         else:
             return CreateShippingQuoteRequestItemsInner(

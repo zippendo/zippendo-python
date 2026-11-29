@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule(BaseModel):
     """ # noqa: E501
     id: StrictStr = Field(description="Return shipping rule ID", json_schema_extra={"examples": ["rule_01HZX9K2QF"]})
     name: StrictStr = Field(description="Return shipping rule name", json_schema_extra={"examples": ["Retur DK"]})
-    __properties: ClassVar[List[str]] = ["id", "name"]
+    internal_name: Optional[StrictStr] = Field(description="Return shipping rule's internal name", alias="internalName", json_schema_extra={"examples": ["GLS retur DK"]})
+    __properties: ClassVar[List[str]] = ["id", "name", "internalName"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +72,11 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if internal_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.internal_name is None and "internal_name" in self.model_fields_set:
+            _dict['internalName'] = None
+
         return _dict
 
     @classmethod
@@ -84,7 +90,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "internalName": obj.get("internalName")
         })
         return _obj
 

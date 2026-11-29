@@ -37,12 +37,14 @@ class TestListShippingRules200ResponseDataInnerReturnShippingRule(unittest.TestC
         if include_optional:
             return ListShippingRules200ResponseDataInnerReturnShippingRule(
                 id = 'rule_01HZX9K2QF',
-                name = 'Retur DK'
+                name = 'Retur DK',
+                internal_name = 'GLS retur DK'
             )
         else:
             return ListShippingRules200ResponseDataInnerReturnShippingRule(
                 id = 'rule_01HZX9K2QF',
                 name = 'Retur DK',
+                internal_name = 'GLS retur DK',
         )
         """
 

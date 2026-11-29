@@ -22,6 +22,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from zippendo.models.list_shipments200_response_data_inner_address import ListShipments200ResponseDataInnerAddress
 from zippendo.models.list_shipments200_response_data_inner_carrier_settings import ListShipments200ResponseDataInnerCarrierSettings
+from zippendo.models.list_shipments200_response_data_inner_destination import ListShipments200ResponseDataInnerDestination
+from zippendo.models.list_shipments200_response_data_inner_origin import ListShipments200ResponseDataInnerOrigin
+from zippendo.models.list_shipments200_response_data_inner_shipping_rule import ListShipments200ResponseDataInnerShippingRule
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,11 +38,15 @@ class ListShipments200ResponseDataInner(BaseModel):
     type: StrictStr = Field(description="Direction of the shipment relative to the organization.", json_schema_extra={"examples": ["outbound"]})
     carrier_settings: ListShipments200ResponseDataInnerCarrierSettings = Field(alias="carrierSettings")
     status: StrictStr = Field(description="Lifecycle status of the shipment.", json_schema_extra={"examples": ["pending"]})
+    tracking_status: Optional[StrictStr] = Field(default=None, description="The latest tracking status the carrier reported. Left out until the carrier reports one.", alias="trackingStatus", json_schema_extra={"examples": ["in_transit"]})
     brand_id: Optional[StrictStr] = Field(description="Brand this record belongs to, or null when it is organization-wide", alias="brandId", json_schema_extra={"examples": ["brnd_8f3kd92ld0"]})
     address: Optional[ListShipments200ResponseDataInnerAddress] = None
+    origin: Optional[ListShipments200ResponseDataInnerOrigin]
+    destination: Optional[ListShipments200ResponseDataInnerDestination]
+    shipping_rule: Optional[ListShipments200ResponseDataInnerShippingRule] = Field(alias="shippingRule")
     created_at: StrictStr = Field(description="Timestamp when the shipment was created.", alias="createdAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
     updated_at: StrictStr = Field(description="Timestamp when the shipment was last updated.", alias="updatedAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
-    __properties: ClassVar[List[str]] = ["id", "reference", "type", "carrierSettings", "status", "brandId", "address", "createdAt", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["id", "reference", "type", "carrierSettings", "status", "trackingStatus", "brandId", "address", "origin", "destination", "shippingRule", "createdAt", "updatedAt"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -53,6 +60,16 @@ class ListShipments200ResponseDataInner(BaseModel):
         """Validates the enum"""
         if value not in set(['draft', 'pending', 'processing', 'dispatched', 'partly_dispatched', 'error', 'cancelled', 'on_hold']):
             raise ValueError("must be one of enum values ('draft', 'pending', 'processing', 'dispatched', 'partly_dispatched', 'error', 'cancelled', 'on_hold')")
+        return value
+
+    @field_validator('tracking_status')
+    def tracking_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['created', 'awaiting_pickup', 'picked_up', 'in_transit', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'returned', 'exception']):
+            raise ValueError("must be one of enum values ('created', 'awaiting_pickup', 'picked_up', 'in_transit', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'returned', 'exception')")
         return value
 
     model_config = ConfigDict(
@@ -100,6 +117,15 @@ class ListShipments200ResponseDataInner(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of address
         if self.address:
             _dict['address'] = self.address.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of origin
+        if self.origin:
+            _dict['origin'] = self.origin.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of destination
+        if self.destination:
+            _dict['destination'] = self.destination.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shipping_rule
+        if self.shipping_rule:
+            _dict['shippingRule'] = self.shipping_rule.to_dict()
         # set to None if brand_id (nullable) is None
         # and model_fields_set contains the field
         if self.brand_id is None and "brand_id" in self.model_fields_set:
@@ -109,6 +135,21 @@ class ListShipments200ResponseDataInner(BaseModel):
         # and model_fields_set contains the field
         if self.address is None and "address" in self.model_fields_set:
             _dict['address'] = None
+
+        # set to None if origin (nullable) is None
+        # and model_fields_set contains the field
+        if self.origin is None and "origin" in self.model_fields_set:
+            _dict['origin'] = None
+
+        # set to None if destination (nullable) is None
+        # and model_fields_set contains the field
+        if self.destination is None and "destination" in self.model_fields_set:
+            _dict['destination'] = None
+
+        # set to None if shipping_rule (nullable) is None
+        # and model_fields_set contains the field
+        if self.shipping_rule is None and "shipping_rule" in self.model_fields_set:
+            _dict['shippingRule'] = None
 
         return _dict
 
@@ -127,8 +168,12 @@ class ListShipments200ResponseDataInner(BaseModel):
             "type": obj.get("type"),
             "carrierSettings": ListShipments200ResponseDataInnerCarrierSettings.from_dict(obj["carrierSettings"]) if obj.get("carrierSettings") is not None else None,
             "status": obj.get("status"),
+            "trackingStatus": obj.get("trackingStatus"),
             "brandId": obj.get("brandId"),
             "address": ListShipments200ResponseDataInnerAddress.from_dict(obj["address"]) if obj.get("address") is not None else None,
+            "origin": ListShipments200ResponseDataInnerOrigin.from_dict(obj["origin"]) if obj.get("origin") is not None else None,
+            "destination": ListShipments200ResponseDataInnerDestination.from_dict(obj["destination"]) if obj.get("destination") is not None else None,
+            "shippingRule": ListShipments200ResponseDataInnerShippingRule.from_dict(obj["shippingRule"]) if obj.get("shippingRule") is not None else None,
             "createdAt": obj.get("createdAt"),
             "updatedAt": obj.get("updatedAt")
         })
