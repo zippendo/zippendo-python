@@ -55,6 +55,7 @@ class TestUpdateShippingRuleRequest(unittest.TestCase):
                 max_order_value = 5000,
                 conditions = [{"type":"flatRate","shippingPrice":39,"currency":"DKK"}],
                 availability = [{"type":"products","match":"containsNone","skus":["SOFA-*"]}],
+                product_conditions = [{"type":"products","match":"containsAny","skus":["SOFA-*"],"shippingPrice":300,"currency":"DKK"}],
                 generate_proforma_invoice = False,
                 generate_commercial_invoice = False,
                 generate_packing_list = False,

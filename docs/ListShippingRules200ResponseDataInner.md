@@ -23,8 +23,9 @@ Name | Type | Description | Notes
 **max_weight** | **float** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. | 
 **min_order_value** | **float** | Minimum required order value in currency units. Orders below this are excluded from the rule. | 
 **max_order_value** | **float** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. | 
-**conditions** | [**List[ListShippingRules200ResponseDataInnerConditionsInner]**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate | 
+**conditions** | [**List[ListShippingRules200ResponseDataInnerConditionsInner]**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate | 
 **availability** | [**List[ListShippingRules200ResponseDataInnerAvailabilityInner]**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. | 
+**product_conditions** | [**List[ListShippingRules200ResponseDataInnerProductConditionsInner]**](ListShippingRules200ResponseDataInnerProductConditionsInner.md) | Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches. | 
 **generate_proforma_invoice** | **bool** | Generate proforma invoice for shipments | [default to False]
 **generate_commercial_invoice** | **bool** | Generate commercial invoice for international shipments | [default to False]
 **generate_packing_list** | **bool** | Generate a packing slip with parcel and item details | [default to False]

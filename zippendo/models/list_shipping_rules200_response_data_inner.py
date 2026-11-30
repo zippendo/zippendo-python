@@ -27,6 +27,7 @@ from zippendo.models.list_shipping_rules200_response_data_inner_availability_inn
 from zippendo.models.list_shipping_rules200_response_data_inner_carrier import ListShippingRules200ResponseDataInnerCarrier
 from zippendo.models.list_shipping_rules200_response_data_inner_conditions_inner import ListShippingRules200ResponseDataInnerConditionsInner
 from zippendo.models.list_shipping_rules200_response_data_inner_label_printer import ListShippingRules200ResponseDataInnerLabelPrinter
+from zippendo.models.list_shipping_rules200_response_data_inner_product_conditions_inner import ListShippingRules200ResponseDataInnerProductConditionsInner
 from zippendo.models.list_shipping_rules200_response_data_inner_return_shipping_rule import ListShippingRules200ResponseDataInnerReturnShippingRule
 from zippendo.models.list_shipping_rules200_response_data_inner_translations_value import ListShippingRules200ResponseDataInnerTranslationsValue
 from typing import Optional, Set
@@ -55,8 +56,9 @@ class ListShippingRules200ResponseDataInner(BaseModel):
     max_weight: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(description="Maximum allowed weight in kg. Orders exceeding this are excluded from the rule.", alias="maxWeight", json_schema_extra={"examples": [20]})
     min_order_value: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(description="Minimum required order value in currency units. Orders below this are excluded from the rule.", alias="minOrderValue", json_schema_extra={"examples": [0]})
     max_order_value: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(description="Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule.", alias="maxOrderValue", json_schema_extra={"examples": [5000]})
-    conditions: List[ListShippingRules200ResponseDataInnerConditionsInner] = Field(description="Price tiers; the cheapest tier the cart meets prices the rate", json_schema_extra={"examples": [[{"type": "flatRate", "shippingPrice": 39, "currency": "DKK"}]]})
+    conditions: List[ListShippingRules200ResponseDataInnerConditionsInner] = Field(description="Price tiers; when no `productConditions` entry matches, the cheapest tier the cart meets prices the rate", json_schema_extra={"examples": [[{"type": "flatRate", "shippingPrice": 39, "currency": "DKK"}]]})
     availability: Annotated[List[ListShippingRules200ResponseDataInnerAvailabilityInner], Field(max_length=20)] = Field(description="Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.", json_schema_extra={"examples": [[{"type": "products", "match": "containsNone", "skus": ["SOFA-*"]}]]})
+    product_conditions: Annotated[List[ListShippingRules200ResponseDataInnerProductConditionsInner], Field(max_length=20)] = Field(description="Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the `conditions` tiers; the rate is offered when a tier in either list matches.", alias="productConditions", json_schema_extra={"examples": [[{"type": "products", "match": "containsAny", "skus": ["SOFA-*"], "shippingPrice": 300, "currency": "DKK"}]]})
     generate_proforma_invoice: StrictBool = Field(description="Generate proforma invoice for shipments", alias="generateProformaInvoice", json_schema_extra={"examples": [False]})
     generate_commercial_invoice: StrictBool = Field(description="Generate commercial invoice for international shipments", alias="generateCommercialInvoice", json_schema_extra={"examples": [False]})
     generate_packing_list: StrictBool = Field(description="Generate a packing slip with parcel and item details", alias="generatePackingList", json_schema_extra={"examples": [False]})
@@ -76,7 +78,7 @@ class ListShippingRules200ResponseDataInner(BaseModel):
     label_printer: Optional[ListShippingRules200ResponseDataInnerLabelPrinter] = Field(default=None, alias="labelPrinter")
     document_printer: Optional[ListShippingRules200ResponseDataInnerLabelPrinter] = Field(default=None, alias="documentPrinter")
     return_shipping_rule: Optional[ListShippingRules200ResponseDataInnerReturnShippingRule] = Field(default=None, alias="returnShippingRule")
-    __properties: ClassVar[List[str]] = ["id", "name", "internalName", "description", "translations", "direction", "carrierId", "productId", "services", "additionalParameters", "addressId", "receivingCountries", "emailNotification", "phoneNotification", "minWeight", "maxWeight", "minOrderValue", "maxOrderValue", "conditions", "availability", "generateProformaInvoice", "generateCommercialInvoice", "generatePackingList", "autoPrintLabels", "autoPrintDocuments", "autoPrintTrigger", "labelPrinterId", "documentPrinterId", "returnShippingRuleId", "autoCreateReturnShipment", "orgId", "brandId", "createdAt", "updatedAt", "carrier", "address", "labelPrinter", "documentPrinter", "returnShippingRule"]
+    __properties: ClassVar[List[str]] = ["id", "name", "internalName", "description", "translations", "direction", "carrierId", "productId", "services", "additionalParameters", "addressId", "receivingCountries", "emailNotification", "phoneNotification", "minWeight", "maxWeight", "minOrderValue", "maxOrderValue", "conditions", "availability", "productConditions", "generateProformaInvoice", "generateCommercialInvoice", "generatePackingList", "autoPrintLabels", "autoPrintDocuments", "autoPrintTrigger", "labelPrinterId", "documentPrinterId", "returnShippingRuleId", "autoCreateReturnShipment", "orgId", "brandId", "createdAt", "updatedAt", "carrier", "address", "labelPrinter", "documentPrinter", "returnShippingRule"]
 
     @field_validator('direction')
     def direction_validate_enum(cls, value):
@@ -159,6 +161,13 @@ class ListShippingRules200ResponseDataInner(BaseModel):
                 if _item_availability:
                     _items.append(_item_availability.to_dict())
             _dict['availability'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in product_conditions (list)
+        _items = []
+        if self.product_conditions:
+            for _item_product_conditions in self.product_conditions:
+                if _item_product_conditions:
+                    _items.append(_item_product_conditions.to_dict())
+            _dict['productConditions'] = _items
         # override the default output from pydantic by calling `to_dict()` of carrier
         if self.carrier:
             _dict['carrier'] = self.carrier.to_dict()
@@ -281,6 +290,7 @@ class ListShippingRules200ResponseDataInner(BaseModel):
             "maxOrderValue": obj.get("maxOrderValue"),
             "conditions": [ListShippingRules200ResponseDataInnerConditionsInner.from_dict(_item) for _item in obj["conditions"]] if obj.get("conditions") is not None else None,
             "availability": [ListShippingRules200ResponseDataInnerAvailabilityInner.from_dict(_item) for _item in obj["availability"]] if obj.get("availability") is not None else None,
+            "productConditions": [ListShippingRules200ResponseDataInnerProductConditionsInner.from_dict(_item) for _item in obj["productConditions"]] if obj.get("productConditions") is not None else None,
             "generateProformaInvoice": obj.get("generateProformaInvoice") if obj.get("generateProformaInvoice") is not None else False,
             "generateCommercialInvoice": obj.get("generateCommercialInvoice") if obj.get("generateCommercialInvoice") is not None else False,
             "generatePackingList": obj.get("generatePackingList") if obj.get("generatePackingList") is not None else False,
