@@ -83,6 +83,7 @@ class TestGetOrder200Response(unittest.TestCase):
                 total_amount = 1047,
                 currency = 'DKK',
                 status = 'processing',
+                type = 'sale',
                 shipping_rule_id = 'clz9k2f0a0002abcd5678ijkl',
                 notes = 'Leave at front desk',
                 external_data = {
@@ -110,6 +111,56 @@ class TestGetOrder200Response(unittest.TestCase):
                     auto_print_documents = False, 
                     label_printer_id = 'prn_label_01', 
                     document_printer_id = 'prn_doc_01', ),
+                return_info = zippendo.models.get_order_200_response_return_info.getOrder_200_response_returnInfo(
+                    original_order = zippendo.models.get_order_200_response_return_info_original_order.getOrder_200_response_returnInfo_originalOrder(
+                        order_id = 'clz9k2f0a0003abcd9012mnop', 
+                        order_number = '#1042', ), 
+                    approval_status = 'not_required', 
+                    refund_status = 'not_refunded', 
+                    fee = zippendo.models.get_order_200_response_return_info_fee.getOrder_200_response_returnInfo_fee(
+                        amount = 39, 
+                        currency = 'DKK', ), 
+                    refund = zippendo.models.get_order_200_response_return_info_refund.getOrder_200_response_returnInfo_refund(
+                        amount = 759, 
+                        currency = 'DKK', 
+                        external_id = '952271012', 
+                        refunded_at = '2026-06-26T10:00:00.000Z', 
+                        error = 'shop_unreachable', ), 
+                    send_yourself = False, 
+                    customer_tracking_number = '00370712345678901234', 
+                    decided_at = '2026-06-22T14:30:00.000Z', 
+                    rejection_reason = 'used_or_worn', 
+                    rejection_note = 'The item has been worn.', 
+                    received_at = '2026-06-25T09:12:00.000Z', 
+                    lines = [
+                        zippendo.models.get_order_200_response_return_info_lines_inner.getOrder_200_response_returnInfo_lines_inner(
+                            order_line_id = 'clz9k2f0a0031abcdretline1', 
+                            return_of_order_line_id = 'clz9k2f0a0020abcdline0001', 
+                            reason_id = 'clz9k2f0a0011abcdreason1', 
+                            comment = 'Too small.', 
+                            condition = 'restock', 
+                            photo_ids = ["clz9k2f0a0040abcdphoto001"], )
+                        ], ),
+                return_orders = [
+                    zippendo.models.get_order_200_response_return_orders_inner.getOrder_200_response_returnOrders_inner(
+                        order_id = 'clz9k2f0a0030abcdreturn01', 
+                        order_number = '#1042-R1', 
+                        stage = 'needs_approval', 
+                        send_yourself = False, 
+                        original_order = zippendo.models.get_order_200_response_return_info_original_order.getOrder_200_response_returnInfo_originalOrder(
+                            order_id = 'clz9k2f0a0003abcd9012mnop', 
+                            order_number = '#1042', ), 
+                        customer_name = 'Mette Nielsen', 
+                        customer_email = 'mette@example.dk', 
+                        item_count = 2, 
+                        reasons = ["Wrong size"], 
+                        total_amount = 1298, 
+                        currency = 'DKK', 
+                        shipment_status = 'dispatched', 
+                        created_at = '2026-06-22T14:30:00.000Z', 
+                        received_at = '2026-06-25T09:12:00.000Z', 
+                        status = 'fulfilled', )
+                    ],
                 shipments = [
                     zippendo.models.get_order_200_response_shipments_inner.getOrder_200_response_shipments_inner(
                         id = 'shp_4d9e7a2f', 

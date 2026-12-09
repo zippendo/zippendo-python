@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **total_amount** | **float** | Order grand total. | [optional] 
 **currency** | **str** | ISO 4217 currency code. | [optional] 
 **status** | **str** | Order fulfillment status derived from its shipments. | 
+**type** | **str** | Whether the order is a sale or a return of one. | [optional] 
 **shipping_rule_id** | **str** | ID of the applied shipping rule. | [optional] 
 **notes** | **str** | Free-form internal notes. | [optional] 
 **external_data** | **Dict[str, object]** | Raw platform-specific payload for reference. | [optional] 

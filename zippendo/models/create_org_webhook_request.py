@@ -40,8 +40,8 @@ class CreateOrgWebhookRequest(BaseModel):
     def events_validate_enum(cls, value):
         """Validates the enum"""
         for i in value:
-            if i not in set(['shipment.created', 'shipment.updated', 'shipment.dispatched', 'shipment.cancelled', 'shipment.error', 'order.created', 'order.updated', 'order.cancelled', 'tracking.updated']):
-                raise ValueError("each list item must be one of ('shipment.created', 'shipment.updated', 'shipment.dispatched', 'shipment.cancelled', 'shipment.error', 'order.created', 'order.updated', 'order.cancelled', 'tracking.updated')")
+            if i not in set(['shipment.created', 'shipment.updated', 'shipment.dispatched', 'shipment.cancelled', 'shipment.error', 'order.created', 'order.updated', 'order.cancelled', 'tracking.updated', 'return.created', 'return.approved', 'return.rejected', 'return.received', 'return.refunded', 'return.refund_due']):
+                raise ValueError("each list item must be one of ('shipment.created', 'shipment.updated', 'shipment.dispatched', 'shipment.cancelled', 'shipment.error', 'order.created', 'order.updated', 'order.cancelled', 'tracking.updated', 'return.created', 'return.approved', 'return.rejected', 'return.received', 'return.refunded', 'return.refund_due')")
         return value
 
     model_config = ConfigDict(

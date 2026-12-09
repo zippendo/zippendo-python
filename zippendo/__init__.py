@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.4.4"
+__version__ = "1.5.0"
 
 # Define package exports
 __all__ = [
@@ -125,6 +125,12 @@ __all__ = [
     "GetBillingUsage200ResponseZippyCredits",
     "GetOrder200Response",
     "GetOrder200ResponseOrderLinesInner",
+    "GetOrder200ResponseReturnInfo",
+    "GetOrder200ResponseReturnInfoFee",
+    "GetOrder200ResponseReturnInfoLinesInner",
+    "GetOrder200ResponseReturnInfoOriginalOrder",
+    "GetOrder200ResponseReturnInfoRefund",
+    "GetOrder200ResponseReturnOrdersInner",
     "GetOrder200ResponseShipmentsInner",
     "GetOrder200ResponseShipmentsInnerParcelsInner",
     "GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner",
@@ -341,6 +347,12 @@ from zippendo.models.get_billing_usage200_response_shipments import GetBillingUs
 from zippendo.models.get_billing_usage200_response_zippy_credits import GetBillingUsage200ResponseZippyCredits as GetBillingUsage200ResponseZippyCredits
 from zippendo.models.get_order200_response import GetOrder200Response as GetOrder200Response
 from zippendo.models.get_order200_response_order_lines_inner import GetOrder200ResponseOrderLinesInner as GetOrder200ResponseOrderLinesInner
+from zippendo.models.get_order200_response_return_info import GetOrder200ResponseReturnInfo as GetOrder200ResponseReturnInfo
+from zippendo.models.get_order200_response_return_info_fee import GetOrder200ResponseReturnInfoFee as GetOrder200ResponseReturnInfoFee
+from zippendo.models.get_order200_response_return_info_lines_inner import GetOrder200ResponseReturnInfoLinesInner as GetOrder200ResponseReturnInfoLinesInner
+from zippendo.models.get_order200_response_return_info_original_order import GetOrder200ResponseReturnInfoOriginalOrder as GetOrder200ResponseReturnInfoOriginalOrder
+from zippendo.models.get_order200_response_return_info_refund import GetOrder200ResponseReturnInfoRefund as GetOrder200ResponseReturnInfoRefund
+from zippendo.models.get_order200_response_return_orders_inner import GetOrder200ResponseReturnOrdersInner as GetOrder200ResponseReturnOrdersInner
 from zippendo.models.get_order200_response_shipments_inner import GetOrder200ResponseShipmentsInner as GetOrder200ResponseShipmentsInner
 from zippendo.models.get_order200_response_shipments_inner_parcels_inner import GetOrder200ResponseShipmentsInnerParcelsInner as GetOrder200ResponseShipmentsInnerParcelsInner
 from zippendo.models.get_order200_response_shipments_inner_parcels_inner_order_lines_inner import GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner as GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner

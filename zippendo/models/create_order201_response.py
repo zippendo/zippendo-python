@@ -41,6 +41,7 @@ class CreateOrder201Response(BaseModel):
     total_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Order grand total.", alias="totalAmount", json_schema_extra={"examples": [1047]})
     currency: Optional[StrictStr] = Field(default=None, description="ISO 4217 currency code.", json_schema_extra={"examples": ["DKK"]})
     status: StrictStr = Field(description="Order fulfillment status derived from its shipments.", json_schema_extra={"examples": ["processing"]})
+    type: Optional[StrictStr] = Field(default=None, description="Whether the order is a sale or a return of one.", json_schema_extra={"examples": ["sale"]})
     shipping_rule_id: Optional[StrictStr] = Field(default=None, description="ID of the applied shipping rule.", alias="shippingRuleId", json_schema_extra={"examples": ["clz9k2f0a0002abcd5678ijkl"]})
     notes: Optional[StrictStr] = Field(default=None, description="Free-form internal notes.", json_schema_extra={"examples": ["Leave at front desk"]})
     external_data: Optional[Dict[str, Any]] = Field(default=None, description="Raw platform-specific payload for reference.", alias="externalData")
@@ -48,13 +49,23 @@ class CreateOrder201Response(BaseModel):
     org_id: StrictStr = Field(description="Owning organization ID.", alias="orgId", json_schema_extra={"examples": ["clz9k2f0a0000abcd0000zzzz"]})
     created_at: StrictStr = Field(description="Creation timestamp (ISO 8601).", alias="createdAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
     updated_at: StrictStr = Field(description="Last update timestamp (ISO 8601).", alias="updatedAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
-    __properties: ClassVar[List[str]] = ["id", "orderNumber", "externalId", "customerName", "customerEmail", "shippingAddress", "orderLines", "subtotalAmount", "totalAmount", "currency", "status", "shippingRuleId", "notes", "externalData", "orderChannelId", "orgId", "createdAt", "updatedAt"]
+    __properties: ClassVar[List[str]] = ["id", "orderNumber", "externalId", "customerName", "customerEmail", "shippingAddress", "orderLines", "subtotalAmount", "totalAmount", "currency", "status", "type", "shippingRuleId", "notes", "externalData", "orderChannelId", "orgId", "createdAt", "updatedAt"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['pending', 'processing', 'partially_fulfilled', 'fulfilled', 'error', 'cancelled']):
             raise ValueError("must be one of enum values ('pending', 'processing', 'partially_fulfilled', 'fulfilled', 'error', 'cancelled')")
+        return value
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['sale', 'return']):
+            raise ValueError("must be one of enum values ('sale', 'return')")
         return value
 
     model_config = ConfigDict(
@@ -179,6 +190,7 @@ class CreateOrder201Response(BaseModel):
             "totalAmount": obj.get("totalAmount"),
             "currency": obj.get("currency"),
             "status": obj.get("status"),
+            "type": obj.get("type"),
             "shippingRuleId": obj.get("shippingRuleId"),
             "notes": obj.get("notes"),
             "externalData": obj.get("externalData"),

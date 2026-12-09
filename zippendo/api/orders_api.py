@@ -921,6 +921,7 @@ class OrdersApi:
         brand_id: Annotated[Optional[StrictStr], Field(description="Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.")] = None,
         brand_scope: Annotated[Optional[StrictStr], Field(description="How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.")] = None,
         status: Annotated[Optional[StrictStr], Field(description="Order fulfillment status derived from its shipments.")] = None,
+        type: Annotated[Optional[StrictStr], Field(description="List sales or returns; sales when omitted.")] = None,
         order_channel_id: Annotated[Optional[StrictStr], Field(description="Filter by order channel ID.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search by order number or customer name/email.")] = None,
         filter: Annotated[Optional[Annotated[str, Field(strict=True, max_length=8000)]], Field(description="Advanced filter as a JSON-encoded definition: a `conjunction` (`and`/`or`) over `conditions`, each `{ id, field, operator, value }` or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 `FILTER_INVALID`.")] = None,
@@ -953,6 +954,8 @@ class OrdersApi:
         :type brand_scope: str
         :param status: Order fulfillment status derived from its shipments.
         :type status: str
+        :param type: List sales or returns; sales when omitted.
+        :type type: str
         :param order_channel_id: Filter by order channel ID.
         :type order_channel_id: str
         :param search: Search by order number or customer name/email.
@@ -988,6 +991,7 @@ class OrdersApi:
             brand_id=brand_id,
             brand_scope=brand_scope,
             status=status,
+            type=type,
             order_channel_id=order_channel_id,
             search=search,
             filter=filter,
@@ -1022,6 +1026,7 @@ class OrdersApi:
         brand_id: Annotated[Optional[StrictStr], Field(description="Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.")] = None,
         brand_scope: Annotated[Optional[StrictStr], Field(description="How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.")] = None,
         status: Annotated[Optional[StrictStr], Field(description="Order fulfillment status derived from its shipments.")] = None,
+        type: Annotated[Optional[StrictStr], Field(description="List sales or returns; sales when omitted.")] = None,
         order_channel_id: Annotated[Optional[StrictStr], Field(description="Filter by order channel ID.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search by order number or customer name/email.")] = None,
         filter: Annotated[Optional[Annotated[str, Field(strict=True, max_length=8000)]], Field(description="Advanced filter as a JSON-encoded definition: a `conjunction` (`and`/`or`) over `conditions`, each `{ id, field, operator, value }` or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 `FILTER_INVALID`.")] = None,
@@ -1054,6 +1059,8 @@ class OrdersApi:
         :type brand_scope: str
         :param status: Order fulfillment status derived from its shipments.
         :type status: str
+        :param type: List sales or returns; sales when omitted.
+        :type type: str
         :param order_channel_id: Filter by order channel ID.
         :type order_channel_id: str
         :param search: Search by order number or customer name/email.
@@ -1089,6 +1096,7 @@ class OrdersApi:
             brand_id=brand_id,
             brand_scope=brand_scope,
             status=status,
+            type=type,
             order_channel_id=order_channel_id,
             search=search,
             filter=filter,
@@ -1123,6 +1131,7 @@ class OrdersApi:
         brand_id: Annotated[Optional[StrictStr], Field(description="Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.")] = None,
         brand_scope: Annotated[Optional[StrictStr], Field(description="How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.")] = None,
         status: Annotated[Optional[StrictStr], Field(description="Order fulfillment status derived from its shipments.")] = None,
+        type: Annotated[Optional[StrictStr], Field(description="List sales or returns; sales when omitted.")] = None,
         order_channel_id: Annotated[Optional[StrictStr], Field(description="Filter by order channel ID.")] = None,
         search: Annotated[Optional[StrictStr], Field(description="Search by order number or customer name/email.")] = None,
         filter: Annotated[Optional[Annotated[str, Field(strict=True, max_length=8000)]], Field(description="Advanced filter as a JSON-encoded definition: a `conjunction` (`and`/`or`) over `conditions`, each `{ id, field, operator, value }` or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 `FILTER_INVALID`.")] = None,
@@ -1155,6 +1164,8 @@ class OrdersApi:
         :type brand_scope: str
         :param status: Order fulfillment status derived from its shipments.
         :type status: str
+        :param type: List sales or returns; sales when omitted.
+        :type type: str
         :param order_channel_id: Filter by order channel ID.
         :type order_channel_id: str
         :param search: Search by order number or customer name/email.
@@ -1190,6 +1201,7 @@ class OrdersApi:
             brand_id=brand_id,
             brand_scope=brand_scope,
             status=status,
+            type=type,
             order_channel_id=order_channel_id,
             search=search,
             filter=filter,
@@ -1219,6 +1231,7 @@ class OrdersApi:
         brand_id,
         brand_scope,
         status,
+        type,
         order_channel_id,
         search,
         filter,
@@ -1265,6 +1278,10 @@ class OrdersApi:
         if status is not None:
             
             _query_params.append(('status', status))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
             
         if order_channel_id is not None:
             

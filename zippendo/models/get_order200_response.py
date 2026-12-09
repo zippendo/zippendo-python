@@ -22,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from zippendo.models.create_order201_response_shipping_address import CreateOrder201ResponseShippingAddress
 from zippendo.models.get_order200_response_order_lines_inner import GetOrder200ResponseOrderLinesInner
+from zippendo.models.get_order200_response_return_info import GetOrder200ResponseReturnInfo
+from zippendo.models.get_order200_response_return_orders_inner import GetOrder200ResponseReturnOrdersInner
 from zippendo.models.get_order200_response_shipments_inner import GetOrder200ResponseShipmentsInner
 from zippendo.models.get_order200_response_shipping_rule import GetOrder200ResponseShippingRule
 from zippendo.models.list_orders200_response_data_inner_order_channel import ListOrders200ResponseDataInnerOrderChannel
@@ -44,6 +46,7 @@ class GetOrder200Response(BaseModel):
     total_amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Order grand total.", alias="totalAmount", json_schema_extra={"examples": [1047]})
     currency: Optional[StrictStr] = Field(default=None, description="ISO 4217 currency code.", json_schema_extra={"examples": ["DKK"]})
     status: StrictStr = Field(description="Order fulfillment status derived from its shipments.", json_schema_extra={"examples": ["processing"]})
+    type: Optional[StrictStr] = Field(default=None, description="Whether the order is a sale or a return of one.", json_schema_extra={"examples": ["sale"]})
     shipping_rule_id: Optional[StrictStr] = Field(default=None, description="ID of the applied shipping rule.", alias="shippingRuleId", json_schema_extra={"examples": ["clz9k2f0a0002abcd5678ijkl"]})
     notes: Optional[StrictStr] = Field(default=None, description="Free-form internal notes.", json_schema_extra={"examples": ["Leave at front desk"]})
     external_data: Optional[Dict[str, Any]] = Field(default=None, description="Raw platform-specific payload for reference.", alias="externalData")
@@ -53,14 +56,26 @@ class GetOrder200Response(BaseModel):
     updated_at: StrictStr = Field(description="Last update timestamp (ISO 8601).", alias="updatedAt", json_schema_extra={"examples": ["2026-06-22T14:30:00.000Z"]})
     order_channel: ListOrders200ResponseDataInnerOrderChannel = Field(alias="orderChannel")
     shipping_rule: Optional[GetOrder200ResponseShippingRule] = Field(default=None, alias="shippingRule")
+    return_info: Optional[GetOrder200ResponseReturnInfo] = Field(default=None, alias="returnInfo")
+    return_orders: Optional[List[GetOrder200ResponseReturnOrdersInner]] = Field(default=None, description="Return orders made from this sale.", alias="returnOrders")
     shipments: List[GetOrder200ResponseShipmentsInner]
-    __properties: ClassVar[List[str]] = ["id", "orderNumber", "externalId", "customerName", "customerEmail", "shippingAddress", "orderLines", "subtotalAmount", "totalAmount", "currency", "status", "shippingRuleId", "notes", "externalData", "orderChannelId", "orgId", "createdAt", "updatedAt", "orderChannel", "shippingRule", "shipments"]
+    __properties: ClassVar[List[str]] = ["id", "orderNumber", "externalId", "customerName", "customerEmail", "shippingAddress", "orderLines", "subtotalAmount", "totalAmount", "currency", "status", "type", "shippingRuleId", "notes", "externalData", "orderChannelId", "orgId", "createdAt", "updatedAt", "orderChannel", "shippingRule", "returnInfo", "returnOrders", "shipments"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['pending', 'processing', 'partially_fulfilled', 'fulfilled', 'error', 'cancelled']):
             raise ValueError("must be one of enum values ('pending', 'processing', 'partially_fulfilled', 'fulfilled', 'error', 'cancelled')")
+        return value
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['sale', 'return']):
+            raise ValueError("must be one of enum values ('sale', 'return')")
         return value
 
     model_config = ConfigDict(
@@ -118,6 +133,16 @@ class GetOrder200Response(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of shipping_rule
         if self.shipping_rule:
             _dict['shippingRule'] = self.shipping_rule.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of return_info
+        if self.return_info:
+            _dict['returnInfo'] = self.return_info.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in return_orders (list)
+        _items = []
+        if self.return_orders:
+            for _item_return_orders in self.return_orders:
+                if _item_return_orders:
+                    _items.append(_item_return_orders.to_dict())
+            _dict['returnOrders'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in shipments (list)
         _items = []
         if self.shipments:
@@ -180,6 +205,11 @@ class GetOrder200Response(BaseModel):
         if self.shipping_rule is None and "shipping_rule" in self.model_fields_set:
             _dict['shippingRule'] = None
 
+        # set to None if return_info (nullable) is None
+        # and model_fields_set contains the field
+        if self.return_info is None and "return_info" in self.model_fields_set:
+            _dict['returnInfo'] = None
+
         return _dict
 
     @classmethod
@@ -203,6 +233,7 @@ class GetOrder200Response(BaseModel):
             "totalAmount": obj.get("totalAmount"),
             "currency": obj.get("currency"),
             "status": obj.get("status"),
+            "type": obj.get("type"),
             "shippingRuleId": obj.get("shippingRuleId"),
             "notes": obj.get("notes"),
             "externalData": obj.get("externalData"),
@@ -212,6 +243,8 @@ class GetOrder200Response(BaseModel):
             "updatedAt": obj.get("updatedAt"),
             "orderChannel": ListOrders200ResponseDataInnerOrderChannel.from_dict(obj["orderChannel"]) if obj.get("orderChannel") is not None else None,
             "shippingRule": GetOrder200ResponseShippingRule.from_dict(obj["shippingRule"]) if obj.get("shippingRule") is not None else None,
+            "returnInfo": GetOrder200ResponseReturnInfo.from_dict(obj["returnInfo"]) if obj.get("returnInfo") is not None else None,
+            "returnOrders": [GetOrder200ResponseReturnOrdersInner.from_dict(_item) for _item in obj["returnOrders"]] if obj.get("returnOrders") is not None else None,
             "shipments": [GetOrder200ResponseShipmentsInner.from_dict(_item) for _item in obj["shipments"]] if obj.get("shipments") is not None else None
         })
         return _obj

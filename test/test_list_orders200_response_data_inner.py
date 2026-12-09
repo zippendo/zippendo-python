@@ -41,6 +41,7 @@ class TestListOrders200ResponseDataInner(unittest.TestCase):
                 customer_name = 'Anna Jensen',
                 customer_email = 'anna@example.dk',
                 status = 'processing',
+                type = 'sale',
                 brand_id = 'brnd_8f3kd92ld0',
                 subtotal_amount = 998,
                 total_amount = 1047,

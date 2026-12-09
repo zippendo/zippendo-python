@@ -362,7 +362,7 @@ class RulesApi:
     ) -> DeleteShippingRule200Response:
         """Delete shipping rule
 
-        Deletes a shipping rule belonging to the organization.
+        Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -403,6 +403,7 @@ class RulesApi:
             '200': "DeleteShippingRule200Response",
             '403': "ListApiTokens401Response",
             '404': "ListApiTokens401Response",
+            '409': "ListApiTokens401Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -435,7 +436,7 @@ class RulesApi:
     ) -> ApiResponse[DeleteShippingRule200Response]:
         """Delete shipping rule
 
-        Deletes a shipping rule belonging to the organization.
+        Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -476,6 +477,7 @@ class RulesApi:
             '200': "DeleteShippingRule200Response",
             '403': "ListApiTokens401Response",
             '404': "ListApiTokens401Response",
+            '409': "ListApiTokens401Response",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -508,7 +510,7 @@ class RulesApi:
     ) -> RESTResponseType:
         """Delete shipping rule
 
-        Deletes a shipping rule belonging to the organization.
+        Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
         :param org_id: Organization ID (required)
         :type org_id: str
@@ -549,6 +551,7 @@ class RulesApi:
             '200': "DeleteShippingRule200Response",
             '403': "ListApiTokens401Response",
             '404': "ListApiTokens401Response",
+            '409': "ListApiTokens401Response",
         }
         response_data = self.api_client.call_api(
             *_param,

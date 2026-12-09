@@ -82,6 +82,7 @@ class TestCreateOrder201Response(unittest.TestCase):
                 total_amount = 1047,
                 currency = 'DKK',
                 status = 'processing',
+                type = 'sale',
                 shipping_rule_id = 'clz9k2f0a0002abcd5678ijkl',
                 notes = 'Leave at front desk',
                 external_data = {
