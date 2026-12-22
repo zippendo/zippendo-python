@@ -30,7 +30,7 @@ class CreateShippingRuleRequestConditionsInnerOneOf1(BaseModel):
     CreateShippingRuleRequestConditionsInnerOneOf1
     """ # noqa: E501
     type: StrictStr = Field(description="Condition type discriminator", json_schema_extra={"examples": ["price"]})
-    price_type: Optional[StrictStr] = Field(default='total', description="Whether to compare against subtotal (before discounts) or total (after discounts)", alias="priceType", json_schema_extra={"examples": ["total"]})
+    price_type: Optional[StrictStr] = Field(default='total', description="Which cart value the condition compares. `subtotal` is the sum of item price × quantity; `total` is the `totalPriceCents` sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.", alias="priceType", json_schema_extra={"examples": ["total"]})
     operator: StrictStr = Field(description="Comparison operator", json_schema_extra={"examples": ["gte"]})
     value: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Price value to compare against", json_schema_extra={"examples": [500]})
     shipping_price: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Shipping price when condition matches", alias="shippingPrice", json_schema_extra={"examples": [0]})

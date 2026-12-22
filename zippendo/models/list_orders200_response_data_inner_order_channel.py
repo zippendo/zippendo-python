@@ -36,8 +36,8 @@ class ListOrders200ResponseDataInnerOrderChannel(BaseModel):
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['shopify', 'woocommerce', 'manual', 'custom']):
-            raise ValueError("must be one of enum values ('shopify', 'woocommerce', 'manual', 'custom')")
+        if value not in set(['shopify', 'woocommerce', 'manual', 'custom', 'magento']):
+            raise ValueError("must be one of enum values ('shopify', 'woocommerce', 'manual', 'custom', 'magento')")
         return value
 
     model_config = ConfigDict(

@@ -32,11 +32,11 @@ class CreateOrderChannelRequestSettings(BaseModel):
     CreateOrderChannelRequestSettings
     """ # noqa: E501
     use_webhooks: Optional[StrictBool] = Field(default=True, description="Use webhooks for real-time order sync.", alias="useWebhooks", json_schema_extra={"examples": [True]})
-    site_url: Optional[StrictStr] = Field(default=None, description="WooCommerce store URL.", alias="siteUrl", json_schema_extra={"examples": ["https://butik.dk"]})
+    site_url: Optional[StrictStr] = Field(default=None, description="Store URL of a WooCommerce or Magento channel.", alias="siteUrl", json_schema_extra={"examples": ["https://butik.dk"]})
     auto_fulfill: Optional[StrictBool] = Field(default=None, description="Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs.", alias="autoFulfill", json_schema_extra={"examples": [True]})
     auto_sync: Optional[StrictBool] = Field(default=False, description="Periodically poll the channel for new orders.", alias="autoSync", json_schema_extra={"examples": [False]})
     sync_interval_minutes: Optional[Annotated[int, Field(le=1440, strict=True, ge=5)]] = Field(default=15, description="Polling interval in minutes (5-1440).", alias="syncIntervalMinutes", json_schema_extra={"examples": [15]})
-    auto_ship_on_create: Optional[StrictBool] = Field(default=False, description="Create a shipment automatically when an order arrives.", alias="autoShipOnCreate", json_schema_extra={"examples": [False]})
+    auto_ship_on_create: Optional[StrictBool] = Field(default=False, description="Send the shipment to the carrier automatically when an incoming order matches a shipping rule.", alias="autoShipOnCreate", json_schema_extra={"examples": [False]})
     default_carrier_id: Optional[StrictStr] = Field(default=None, description="Default carrier ID for auto-shipping.", alias="defaultCarrierId", json_schema_extra={"examples": ["clz9k2f0a0006abcd1357yzab"]})
     default_product_id: Optional[StrictStr] = Field(default=None, description="Default carrier product ID for auto-shipping.", alias="defaultProductId", json_schema_extra={"examples": ["postnord-home-delivery"]})
     default_address_id: Optional[StrictStr] = Field(default=None, description="Default sender address ID for auto-shipping.", alias="defaultAddressId", json_schema_extra={"examples": ["clz9k2f0a0005abcd7890uvwx"]})

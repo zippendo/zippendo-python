@@ -30,7 +30,7 @@ class ListShippingRules200ResponseDataInnerConditionsInnerOneOf2(BaseModel):
     ListShippingRules200ResponseDataInnerConditionsInnerOneOf2
     """ # noqa: E501
     type: StrictStr = Field(description="Condition type discriminator", json_schema_extra={"examples": ["priceRange"]})
-    price_type: StrictStr = Field(description="Whether to compare against subtotal (before discounts) or total (after discounts)", alias="priceType", json_schema_extra={"examples": ["total"]})
+    price_type: StrictStr = Field(description="Which cart value the condition compares. `subtotal` is the sum of item price × quantity; `total` is the `totalPriceCents` sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.", alias="priceType", json_schema_extra={"examples": ["total"]})
     min: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Minimum cart value (inclusive)", json_schema_extra={"examples": [0]})
     max: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Maximum cart value (inclusive)", json_schema_extra={"examples": [499]})
     shipping_price: Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]] = Field(description="Shipping price when condition matches", alias="shippingPrice", json_schema_extra={"examples": [49]})

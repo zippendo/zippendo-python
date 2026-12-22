@@ -646,7 +646,7 @@ class OrderChannelsApi:
     ) -> RevokeApiToken200Response:
         """Delete order channel
 
-        Deletes an order channel and cascades deletion of its orders.
+        Deletes an order channel and its orders, including the channel's return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
         :param org_id: Organization ID. (required)
         :type org_id: str
@@ -720,7 +720,7 @@ class OrderChannelsApi:
     ) -> ApiResponse[RevokeApiToken200Response]:
         """Delete order channel
 
-        Deletes an order channel and cascades deletion of its orders.
+        Deletes an order channel and its orders, including the channel's return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
         :param org_id: Organization ID. (required)
         :type org_id: str
@@ -794,7 +794,7 @@ class OrderChannelsApi:
     ) -> RESTResponseType:
         """Delete order channel
 
-        Deletes an order channel and cascades deletion of its orders.
+        Deletes an order channel and its orders, including the channel's return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
         :param org_id: Organization ID. (required)
         :type org_id: str
